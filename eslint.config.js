@@ -3,7 +3,7 @@ import pluginVue from 'eslint-plugin-vue'
 import globals from 'globals'
 
 export default [
-  { ignores: ['dist/**'] },
+  { ignores: ['dist/**', '.wrangler/**'] },
   js.configs.recommended,
   ...pluginVue.configs['flat/essential'],
   {

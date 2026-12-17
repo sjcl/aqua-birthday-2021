@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aqua-birthday-2021",
+  "compatibility_date": "2026-12-17",
+  // Vite のビルド成果物をそのまま静的アセットとして配信する(Worker スクリプトなし)
+  "assets": {
+    "directory": "./dist"
+  }
+}
