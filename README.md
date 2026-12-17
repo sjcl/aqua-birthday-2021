@@ -29,3 +29,11 @@ npm run lint
 
 ### Customize configuration
 See [Vite Configuration Reference](https://vite.dev/config/).
+
+### Deploy
+Cloudflare Workers(静的アセット)で配信します。設定は `wrangler.jsonc` にあります。
+GitHub 連携(Workers Builds)では、ビルドコマンド `npm run build`、デプロイコマンド `npx wrangler deploy` を指定します。
+手元からデプロイする場合:
+```
+npm run deploy
+```

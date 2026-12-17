@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@mdi/js": "^7.4.47",
@@ -25,6 +26,7 @@
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
     "vite": "^8.4.4",
-    "vite-plugin-vuetify": "^2.1.3"
+    "vite-plugin-vuetify": "^2.1.3",
+    "wrangler": "^4.175.0"
   }
 }
