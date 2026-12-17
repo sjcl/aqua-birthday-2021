@@ -2,95 +2,102 @@
   <p v-if="loading">Now Loading...</p>
   <div v-else>
     <img src="/original.jpg" :class="getOriginalImageClass()" />
-    <image-zoom
+    <vue-image-zoomer
       zoom="/mosaic.png"
       regular="/thumb.jpg"
       :zoom-amount="7"
       click-zoom
       :img-class="getImageClass()"
       :class="showOriginal ? 'trans hide' : 'trans show'"
-    ></image-zoom>
+    />
 
     <div v-if="isMobile" class="buttons-mobile">
-      <v-btn @click="showOriginal = !showOriginal" color="pink lighten-1" class="mx-1" fab>
-        <v-icon color="white">mdi-sync</v-icon>
+      <v-btn @click="showOriginal = !showOriginal" color="pink-lighten-1" class="mx-1" icon size="large">
+        <v-icon color="white" :icon="mdiSync" />
       </v-btn>
-      <v-menu offset-y offset-overflow tile>
-        <template v-slot:activator="{ on, attrs }">
-          <v-btn color="pink lighten-1" class="mx-1" fab>
-            <v-icon color="white" v-bind="attrs" v-on="on">mdi-dots-vertical</v-icon>
+      <v-menu location="top end" content-class="buttons-menu">
+        <template v-slot:activator="{ props }">
+          <v-btn v-bind="props" color="pink-lighten-1" class="mx-1" icon size="large">
+            <v-icon color="white" :icon="mdiDotsVertical" />
           </v-btn>
         </template>
-        <v-btn
-          @click="showMessages = true"
-          color="pink lighten-1"
-          class="my-1 ml-auto white--text d-block"
-          large
-        >
-          Message/arts
-          <br />メッセージ/アート
-        </v-btn>
-        <v-btn
-          @click="showCredits = true"
-          color="pink lighten-1"
-          class="my-1 ml-auto white--text d-block"
-          large
-        >
-          Credits
-          <br />クレジット
-        </v-btn>
+        <div>
+          <v-btn
+            @click="showMessages = true"
+            color="pink-lighten-1"
+            class="my-1 ml-auto text-white d-block"
+            size="large"
+            height="auto"
+          >
+            Message/arts
+            <br />メッセージ/アート
+          </v-btn>
+          <v-btn
+            @click="showCredits = true"
+            color="pink-lighten-1"
+            class="my-1 ml-auto text-white d-block"
+            size="large"
+            height="auto"
+          >
+            Credits
+            <br />クレジット
+          </v-btn>
+        </div>
       </v-menu>
     </div>
     <div v-else class="buttons">
       <v-btn
         @click="showOriginal = !showOriginal"
-        color="pink lighten-1"
-        class="mx-1 white--text"
-        large
+        color="pink-lighten-1"
+        class="mx-1 text-white"
+        size="large"
+        height="auto"
       >
         Switch
         <br />切り替え
       </v-btn>
-      <v-btn @click="showMessages = true" color="pink lighten-1" class="mx-1 white--text" large>
+      <v-btn @click="showMessages = true" color="pink-lighten-1" class="mx-1 text-white" size="large" height="auto">
         Message/arts
         <br />メッセージ/アート
       </v-btn>
-      <v-btn @click="showCredits = true" color="pink lighten-1" class="mx-1 white--text" large>
+      <v-btn @click="showCredits = true" color="pink-lighten-1" class="mx-1 text-white" size="large" height="auto">
         Credits
         <br />クレジット
       </v-btn>
     </div>
 
-    <v-overlay :value="showMessages" opacity=".6" class="text-center">
+    <v-overlay v-model="showMessages" opacity=".6" theme="dark" class="align-center justify-center" content-class="text-center text-white">
       <Messages />
       <v-btn
         @click="showMessages = false"
-        color="pink lighten-1"
-        class="ma-2 white--text"
-        large
+        color="pink-lighten-1"
+        class="ma-2 text-white"
+        size="large"
       >Close</v-btn>
     </v-overlay>
 
-    <v-overlay :value="showCredits" opacity=".6" class="text-center">
+    <v-overlay v-model="showCredits" opacity=".6" theme="dark" class="align-center justify-center" content-class="text-center text-white">
       <Credits />
       <v-btn
         @click="showCredits = false"
-        color="pink lighten-1"
-        class="ma-2 white--text"
-        large
+        color="pink-lighten-1"
+        class="ma-2 text-white"
+        size="large"
       >Close</v-btn>
     </v-overlay>
   </div>
 </template>
 
 <script>
-import imageZoom from "vue-image-zoomer";
-import Messages from "@/components/Messages";
-import Credits from "@/components/Credits";
+import { mdiDotsVertical, mdiSync } from "@mdi/js";
+import { VueImageZoomer } from "vue-image-zoomer";
+import "vue-image-zoomer/dist/style.css";
+import Messages from "@/components/Messages.vue";
+import Credits from "@/components/Credits.vue";
 
 export default {
   components: {
-    imageZoom,
+    VueImageZoomer,
     Messages,
     Credits
   },
@@ -101,7 +108,9 @@ export default {
       showMessages: false,
       showCredits: false,
       fillHeight: true,
-      isMobile: false
+      isMobile: false,
+      mdiSync,
+      mdiDotsVertical
     };
   },
   mounted() {
@@ -125,7 +134,7 @@ export default {
       }
     };
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener("resize", this.onResize);
   },
   methods: {
@@ -163,7 +172,7 @@ export default {
 </script>
 
 <style>
-.v-application--wrap {
+.v-application__wrap {
   min-height: 100vh !important;
   min-height: var(--vh, 1vh) !important;
 }
@@ -208,7 +217,7 @@ export default {
   bottom: 5px;
 }
 
-.v-menu__content {
+.buttons-menu {
   box-shadow: none !important;
 }
 </style>

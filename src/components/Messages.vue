@@ -1,14 +1,14 @@
 <template>
   <v-container class="overlay overflow-y-auto">
-    <div class="text-center text-h4 my-1">Messages</div>
-    <div class="text-center text-h4 my-1">メッセージ</div>
+    <div class="text-center text-headline-large my-1">Messages</div>
+    <div class="text-center text-headline-large my-1">メッセージ</div>
     <v-row>
       <v-col v-for="msg in messages" :key="msg" cols="12" lg="3" md="6" sm="12">
         <v-img :src="'/messages/'+msg+'.webp'" max-width="100vw" />
       </v-col>
     </v-row>
-    <div class="text-center text-h4 my-1">Arts</div>
-    <div class="text-center text-h4 my-1">アート</div>
+    <div class="text-center text-headline-large my-1">Arts</div>
+    <div class="text-center text-headline-large my-1">アート</div>
     <v-row>
       <v-col v-for="img in images" :key="img" cols="12" lg="3" md="6" sm="12">
         <v-img :src="'/images/'+img+'.jpg'" max-width="100vw" />
