@@ -2,14 +2,16 @@
   <p v-if="loading">Now Loading...</p>
   <div v-else>
     <img src="/original.jpg" :class="getOriginalImageClass()" />
-    <vue-image-zoomer
-      zoom="/mosaic.png"
-      regular="/thumb.jpg"
-      :zoom-amount="7"
-      click-zoom
-      :img-class="getImageClass()"
-      :class="showOriginal ? 'trans hide' : 'trans show'"
-    />
+    <!-- vue-image-zoomer 2 はルート要素に class を引き継がないため、ラッパーで透明度を切り替える -->
+    <div :class="showOriginal ? 'trans hide' : 'trans show'">
+      <vue-image-zoomer
+        zoom="/mosaic.png"
+        regular="/thumb.jpg"
+        :zoom-amount="7"
+        click-zoom
+        :img-class="getImageClass()"
+      />
+    </div>
 
     <div v-if="isMobile" class="buttons-mobile">
       <v-btn @click="showOriginal = !showOriginal" color="pink-lighten-1" class="mx-1" icon size="large">
