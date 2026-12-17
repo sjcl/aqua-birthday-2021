@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import Mosaic from "./components/Mosaic";
+import Mosaic from "./components/Mosaic.vue";
 
 export default {
   name: "App",
