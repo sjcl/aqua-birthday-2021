@@ -1,6 +1,6 @@
 # aqua-birthday-2021
 
-Vue 3 + Vuetify 4 + Vite で構成されています。Node.js 20.19 以上 / 22.12 以上が必要です。
+Vue 3 + Vuetify 4 + Vite で構成されています。Node.js 20.19 以上 / 22.12 以上が必要です(`.nvmrc` で 24 を指定しています)。
 
 ## Project setup
 ```
