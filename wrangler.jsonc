@@ -5,5 +5,12 @@
   // Vite のビルド成果物をそのまま静的アセットとして配信する(Worker スクリプトなし)
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // akukinhq.fans ゾーン(Cloudflare 管理)にカスタムドメインとして割り当てる
+  "routes": [
+    { "pattern": "2021-birthday.akukinhq.fans", "custom_domain": true }
+  ],
+  // 確認用の *.workers.dev URL と、ブランチごとのプレビュー URL を有効にする
+  "workers_dev": true,
+  "preview_urls": true
 }
