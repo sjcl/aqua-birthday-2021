@@ -12,5 +12,7 @@
   ],
   // 確認用の *.workers.dev URL と、ブランチごとのプレビュー URL を有効にする
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // `wrangler preview`(非本番ブランチのビルド)の実行に必須。上書きする設定がないので空にしている
+  "previews": {}
 }
